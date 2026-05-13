@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Altaria Misterio Helado</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="snow-layer" id="snow"></div>
+
+<div id="app">
+  <header>
+    <p class="subtitle">Un misterio en las nieves</p>
+    <h1>ALTARIA<br><span>CASO HELADO</span></h1>
+    <p class="victim-tag">Victima: Altaria -- Debilitada misteriosamente</p>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-label">Investigaciones</div>
+      <div class="stat-value" id="stat-inv">3</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">Estado</div>
+      <div class="stat-value" id="stat-status">Abierto</div>
+    </div>
+  </div>
+
+  <div id="story-intro">Elige "Nueva Partida" para comenzar la investigacion.</div>
+
+  <div class="grid-section">
+    <div class="section-title">Sospechosos</div>
+    <div class="card-grid" id="suspects-grid"></div>
+  </div>
+
+  <div class="grid-section">
+    <div class="section-title">Locaciones</div>
+    <div class="card-grid" id="locations-grid"></div>
+  </div>
+
+  <div class="grid-section">
+    <div class="section-title">Movimientos sospechosos</div>
+    <div class="card-grid" id="weapons-grid"></div>
+  </div>
+
+  <p class="help-hint">Haz clic en cualquier tarjeta para eliminarla o restaurarla manualmente.</p>
+
+  <div id="clues-log">
+    <div class="section-title">Registro de pistas</div>
+    <div id="clues-list"></div>
+  </div>
+
+  <div class="actions">
+    <button id="btn-new" onclick="newGame()">Nueva Partida</button>
+    <button id="btn-investigate" onclick="investigate()" disabled>Investigar zona</button>
+    <button id="btn-accuse" onclick="openAccuse()">Hacer acusacion</button>
+  </div>
+
+  <div id="result-panel">
+    <h2 id="result-title"></h2>
+    <div id="result-narrative"></div>
+
+    <button id="btn-play-again" onclick="newGame()" style="margin-top:1rem; background: var(--gold); color: var(--deep); font-weight: 700;">
+      Jugar de nuevo
+    </button>
+  </div>
+</div>
+
+<div id="modal-overlay">
+  <div class="modal-box">
+    <h2>Formular Acusacion</h2>
+
+    <label>Culpable</label>
+    <select id="acc-suspect"></select>
+
+    <label>Locacion</label>
+    <select id="acc-location"></select>
+
+    <label>Movimiento utilizado</label>
+    <select id="acc-weapon"></select>
+
+    <div class="modal-actions">
+      <button id="btn-confirm" onclick="confirmAccuse()">Acusar</button>
+      <button id="btn-cancel" onclick="closeAccuse()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
